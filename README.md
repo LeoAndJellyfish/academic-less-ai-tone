@@ -1,6 +1,6 @@
 # academic-less-ai-tone
 
-中文学术润色技能，适用于论文、研究报告、学术讲座逐字稿及配套幻灯片。当前版本为 **V25（2026-10-25）**。
+中文学术润色技能，适用于论文、研究报告、学术讲座逐字稿及配套幻灯片。当前版本为 **V26（2026-11-06）**。
 
 一次调用完成事实与论证核对、完整句群改写、语气审读和交付核验。默认交付可直接使用的正文或实际修改的文件。规则和示例随包提供，写作润色无需另行调用风格技能。
 
@@ -14,24 +14,25 @@
 
 清楚自然的原句少改。专业术语、真实争论、操作定义、自然设问和直接引语按其功能保留。用户指定的禁用句式与编辑范围优先执行。
 
-## V25更新
+## V26更新
 
-- 分别审查专业语域与解释是否清楚，依听众基础展开概念和机制，保留完整、可朗读的学术讲述。
-- 章节名称、页标题及正文采用一致的专业术语；规范缩写按需定义，模型与产品的通行名称依资料保留。
-- 讲稿与幻灯片同步润色覆盖全部相关正文，并核对可编辑来源、导出文件、页序和现场提示。
-- 依据语境处理生造比喻、刻意碎句及模板化概括；有效设问、引语和适合受众的解释继续保留。
-- 区分资料摘要与唯一可靠来源，逐项保全作者确认的方法、字段依据及用户指定内容。
+- 补足影响理解的术语中心词，保留规范缩写与通行名称。
+- 分别核对调节参数、判定阈值与评价指标，保存条件、方向、主次层级及计划状态。
+- 依据说明任务恢复句间联系与必要解释；句长、括号和被动结构按实际功能取舍，清楚原句可保留。
+- 正文、公式、图注与表格联合核对，精简内容对应用户授权。
+- 新增[术语与作用关系](references/terminology-and-relations.md)参考页；两个辅助脚本保持V25原字节。
 
-V24的事实核对、完整句群改写及交付流程继续保留。两个辅助脚本沿用原有字节，润色规则无需调用其他风格技能。
+本轮依据已确认的中文说明性文本偏好推进规则整合，沿用已有表达原则，直接完成润色。个人指定句式依当前任务执行；规范术语、有效限定、真实比较及自然被动继续保留。
 
 ## 安装与升级
 
-从[GitHub Releases](https://github.com/LeoAndJellyfish/academic-less-ai-tone/releases)下载对应版本ZIP，校验SHA-256后，将其中`academic-less-ai-tone`目录安装到助手的技能目录。升级前备份现有同名目录。一个发现路径保留一份当前版本，历史备份另存。
+使用与目标版本一致的ZIP，校验SHA-256后，将其中`academic-less-ai-tone`目录安装到助手的技能目录。升级前备份现有同名目录。一个发现路径保留一份当前版本，历史备份另存。下载附件及版本说明见[V26发布页](https://github.com/LeoAndJellyfish/academic-less-ai-tone/releases/tag/v26)；历史版本见[GitHub Releases](https://github.com/LeoAndJellyfish/academic-less-ai-tone/releases)。
 
 Codex可使用`~/.agents/skills/academic-less-ai-tone`或其配置的`$CODEX_HOME/skills/academic-less-ai-tone`。入口为[SKILL.md](SKILL.md)。新安装的技能通常在下一轮对话加载。
 
 ## 文件与核验
 
+- [术语与作用关系](references/terminology-and-relations.md)：专业称谓、数值角色、条件与句群展开。
 - [主张核对与信息保全](references/evidence-and-preservation.md)：对象、数值、比较方向、范围与引文。
 - [讲述与幻灯片](references/lecture-and-slides.md)：口头语气、技术解释、配套文件与时长。
 - [成稿表达审读](references/final-style-review.md)：第二遍完整段落审读及保留条件。
@@ -53,11 +54,25 @@ python scripts/claim_preflight.py --input input.json --strict
 python scripts/measure_body.py --input input.json --min 10 --max 80
 ```
 
-脚本输出候选信息，逐项裁决后再确认正文。V25开发先以四项相同构造任务比较V24与初候选，两名独立AI评审均评为每版3/4项通过，均发现一项操作依据遗漏。规则据此修订，最终候选另作六项实际编辑检查，其中四项为已见回归、两项为新增构造任务，两名独立AI评审均评为6/6项通过。实际真人评分为0；评价条件、失败及范围见研究记录。
+脚本输出候选信息，逐项裁决后再确认正文。V26执行技能结构与引用检查、14项既有预检回归、3项篇幅检查、包内散列及安装一致性核验。六项构造编辑任务由本次编辑者执行并自检；本轮新增真人评分、独立评审及版本对照均为0。验证范围见研究记录。
 
 ## 历史开发结果
 
-以下保留V21开发记录，各项结果按对应版本解释。
+各项结果按对应版本解释。
+
+## V25更新
+
+- 分别审查专业语域与解释是否清楚，依听众基础展开概念和机制，保留完整、可朗读的学术讲述。
+- 章节名称、页标题及正文采用一致的专业术语；规范缩写按需定义，模型与产品的通行名称依资料保留。
+- 讲稿与幻灯片同步润色覆盖全部相关正文，并核对可编辑来源、导出文件、页序和现场提示。
+- 依据语境处理生造比喻、刻意碎句及模板化概括；有效设问、引语和适合受众的解释继续保留。
+- 区分资料摘要与唯一可靠来源，逐项保全作者确认的方法、字段依据及用户指定内容。
+
+V24的事实核对、完整句群改写及交付流程继续保留。两个辅助脚本沿用原有字节，润色规则无需调用其他风格技能。
+
+脚本输出候选信息，逐项裁决后再确认正文。V25开发先以四项相同构造任务比较V24与初候选，两名独立AI评审均评为每版3/4项通过，均发现一项操作依据遗漏。规则据此修订，最终候选另作六项实际编辑检查，其中四项为已见回归、两项为新增构造任务，两名独立AI评审均评为6/6项通过。实际真人评分为0；评价条件、失败及范围见研究记录。
+
+
 
 ## V21 开发评估
 
@@ -74,6 +89,6 @@ python scripts/measure_body.py --input input.json --min 10 --max 80
 
 ## 版本与文件
 
-当前技能文件的 SHA-256 见 [`SHA256SUMS`](SHA256SUMS)，安装包按 GitHub Releases 的版本标签提供。历史版本保留在 [v24 标签](https://github.com/LeoAndJellyfish/academic-less-ai-tone/tree/v24)、[v23 标签](https://github.com/LeoAndJellyfish/academic-less-ai-tone/tree/v23)、[v22 标签](https://github.com/LeoAndJellyfish/academic-less-ai-tone/tree/v22)、[v21 标签](https://github.com/LeoAndJellyfish/academic-less-ai-tone/tree/v21)及各自的发布附件中。`references/research-basis.md` 的历史记录按当时版本解释，外部技能的研究记录按文档名称索引。
+当前技能文件的 SHA-256 见 [`SHA256SUMS`](SHA256SUMS)，V26安装包及校验清单见[V26发布页](https://github.com/LeoAndJellyfish/academic-less-ai-tone/releases/tag/v26)，历史版本按 GitHub Releases 的标签提供。历史版本保留在 [v24 标签](https://github.com/LeoAndJellyfish/academic-less-ai-tone/tree/v24)、[v23 标签](https://github.com/LeoAndJellyfish/academic-less-ai-tone/tree/v23)、[v22 标签](https://github.com/LeoAndJellyfish/academic-less-ai-tone/tree/v22)、[v21 标签](https://github.com/LeoAndJellyfish/academic-less-ai-tone/tree/v21)及各自的发布附件中。`references/research-basis.md` 的历史记录按当时版本解释，外部技能的研究记录按文档名称索引。
 
 代码和原创文档按 [MIT License](LICENSE) 发布。引用或复用外部研究资料时，遵守其各自的许可与引文要求。
